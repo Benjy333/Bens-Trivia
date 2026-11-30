@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0WY3H0WSHS"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-0WY3H0WSHS');
+  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shop · The Big Fat Quiz Book 2027 | Ben's Trivia</title>
+  <meta name="description" content="The Big Fat Quiz Book 2027: 30 quizzes, 750 questions and an answer with a fun fact for every one. Available in paperback and hardback on Amazon." />
+  <meta property="og:title" content="The Big Fat Quiz Book 2027 | Ben's Trivia" />
+  <meta property="og:description" content="30 quizzes, 750 questions, every answer explained. Paperback and hardback on Amazon." />
+  <meta property="og:url" content="https://benstrivia.com/shop.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://benstrivia.com/images/og-icon-180.png" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <style>
+    .global-header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 120;
+      padding: 10px 14px 12px;
+      background: linear-gradient(90deg, #020713ee, #041831ee);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(150, 208, 255, 0.3);
+    }
+    .header-row-top { display: flex; align-items: center; justify-content: space-between; position: relative; }
+    .header-logo { height: 52px; width: auto; filter: drop-shadow(0 0 8px var(--neon)) drop-shadow(0 0 18px var(--neon-soft)); }
+    .header-row-bottom { margin-top: 6px; text-align: center; }
+    .page-title { margin: 0; font-size: 1.1rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text); text-shadow: 0 0 8px var(--neon-soft); }
+    .global-header #menu-btn {
+      background: rgba(0,0,0,.25); border: 1.5px solid var(--neon); color: var(--neon);
+      font-size: 1.3rem; padding: 6px 12px; border-radius: 12px; cursor: pointer;
+      box-shadow: 0 0 10px var(--neon-soft); transition: .18s;
+    }
+    .global-header #menu-btn:hover { background: var(--neon); color: #001; }
+    .menu-dropdown {
+      position: absolute; top: 60px; left: 8px; background: var(--bg2);
+      border: 1px solid var(--neon); border-radius: 12px; padding: 6px;
+      box-shadow: 0 0 18px var(--neon-soft); min-width: 210px;
+      display: none; flex-direction: column; z-index: 200;
+    }
+    .menu-dropdown a { display: block; padding: 10px 12px; color: var(--text); text-decoration: none; border-radius: 10px; font-size: 0.95rem; white-space: nowrap; }
+    .menu-dropdown a:hover { background: var(--neon); color: #001; }
+
+    body { padding-top: 130px; }
+    main { display: grid; place-items: center; padding: 24px 16px 48px; }
+    .stats-shell { width: min(960px, 100%); display: flex; flex-direction: column; gap: 20px; }
+
+    .card { background: var(--bg2); border: 1px solid rgba(150,208,255,0.2); border-radius: 16px; padding: 18px 16px; }
+    .section-heading {
+      font-size: 0.85rem; font-weight: 600; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--neon-soft); opacity: 0.8;
+      margin: 0 0 10px;
+    }
+    .loading-msg { text-align: center; opacity: 0.5; padding: 24px; font-size: 0.9rem; }
+
+    .lb-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    .lb-table th { text-align: left; padding: 6px 10px; color: var(--neon-soft); opacity: 0.7; font-weight: 500; border-bottom: 1px solid rgba(150,208,255,0.15); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .lb-table td { padding: 9px 10px; border-bottom: 1px solid rgba(150,208,255,0.07); }
+    .lb-table tr:nth-child(1) td { color: #ffd700; }
+    .lb-table tr:nth-child(2) td { color: #c0d8e8; }
+    .lb-table tr:nth-child(3) td { color: #e8b87a; }
+
+    .venue-select-wrap { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .venue-select-wrap label { font-size: 0.85rem; opacity: 0.7; }
+    select.venue-picker {
+      padding: 8px 14px; border-radius: 999px;
+      border: 1px solid rgba(150,208,255,0.6); background: rgba(0,8,18,0.85);
+      color: #e9f4ff; font-size: 0.9rem; cursor: pointer; flex: 1;
+    }
+
+    /* Weekly movement indicators */
+    .rank-cell { white-space: nowrap; line-height: 1.25; }
+    .rank-cell .mv { display: block; margin: 2px 0 0; }
+    .rank-cell .rk { display: inline-block; min-width: 1.6em; }
+    .mv { display: inline-block; margin-left: 0; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.02em; vertical-align: middle; }
+    .mv.up { color: #4ade80; }
+    .mv.down { color: #f87171; }
+    .mv.same { color: #9fb4c8; opacity: 0.8; }
+    .mv.new { color: #9fd4ff; border: 1px solid rgba(150,208,255,0.5); border-radius: 999px; padding: 0 5px; font-size: 0.55rem; width: fit-content; }
+    .mv-caption { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--neon-soft); opacity: 0.6; margin: 0 0 6px; }
+    .month-label { text-align: center; font-size: 0.8rem; opacity: 0.6; margin-top: -8px; }
+    .global-footer { text-align: center; padding: 12px 8px 20px; font-size: 0.85rem; color: var(--neon-soft); opacity: 0.9; }
+  </style>
+  <link rel="stylesheet" href="theme.css?v=58" />
+</head>
+<body>
+  <header class="global-header">
+    <div class="header-row-top">
+      <button id="menu-btn" aria-label="Open menu">☰</button>
+      <picture>
+        <source srcset="images/logo.webp" type="image/webp">
+        <img src="images/logo.png" class="header-logo" alt="Ben's Trivia Logo" width="147" height="52" fetchpriority="high" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);">
+      </picture>
+      <div style="width:52px;"></div>
+    </div>
+    <nav class="menu-dropdown" id="menu-dropdown">
+      <a href="/">Play Quiz</a>
+      <a href="stats.html">Quiz Stats</a>
+      <a href="stats.html#leaderboard">Leaderboard</a>
+      <a href="shop.html" class="active">Shop</a>
+      <a href="venues.html" id="venue-stats-link" style="display:none;">Venues</a>
+      <a href="countries.html" id="country-stats-link" style="display:none;">Countries</a>
+      <a href="instagram.html" id="instagram-link" style="display:none;">Instagram</a>
+      <a href="?nodev" id="exit-dev-link" class="exit-dev" style="display:none;">Exit dev</a>
+    </nav>
+  </header>
+  <div class="header-row-bottom">
+    <h1 class="page-title">Shop</h1>
+  </div>
+
+  <main>
+    <div class="stats-shell">
+
+      <div class="card shop-card" id="shop-book">
+        <div class="shop-cover" id="shop-cover">
+          <img src="images/book-cover.jpg" alt="Cover of The Big Fat Quiz Book 2027" width="400" height="600" id="shop-cover-img">
+        </div>
+
+        <div class="shop-info">
+          <div class="shop-kicker">New: the book</div>
+          <h2 class="shop-title">The Big Fat Quiz Book 2027</h2>
+          <p class="shop-tag">30 quizzes. 750 questions. Every answer explained.</p>
+          <p class="shop-text">Every Big Fat Sunday Quiz from the year, in one book you can take to the pub, the car or the Christmas table. Each quiz is laid out across a spread, and the answers come straight after it, each with a fun fact.</p>
+
+          <ul class="shop-points">
+            <li>30 full quizzes of 25 questions, from Easy to Brutal</li>
+            <li>A fun fact with every answer</li>
+            <li>A scoreboard to keep track of the whole book</li>
+            <li>The Hall of Hardest: the questions that beat the most players</li>
+          </ul>
+
+          <div class="shop-where"><label for="shop-store">Buying from</label> <select id="shop-store" class="venue-picker"></select></div>
+          <div class="shop-buy">
+            <div class="shop-opt"><a class="shop-btn" id="buy-paperback" data-format="paperback" target="_blank" rel="noopener noreferrer">Buy the paperback</a><span class="shop-store" data-for="paperback"></span></div>
+            <div class="shop-opt"><a class="shop-btn alt" id="buy-hardback" data-format="hardback" target="_blank" rel="noopener noreferrer">Buy the hardback</a><span class="shop-store" data-for="hardback"></span></div>
+          </div>
+          <div class="shop-note">Opens Amazon in a new tab. Price, delivery and returns are handled by Amazon.</div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="global-footer">Made by Ben · <a href="/">Play the quiz</a></footer>
+
+<script>
+// ---- Amazon: the book's code is the same in every store, so a link is just store + code ----
+const ASIN = { paperback: "B0HSVFFSRH", hardback: "B0HSN2YMS7" };
+const STORES = {
+  au: { host: "www.amazon.com.au", name: "Amazon Australia" },
+  us: { host: "www.amazon.com",    name: "Amazon US" },
+  uk: { host: "www.amazon.co.uk",  name: "Amazon UK" },
+  ie: { host: "www.amazon.ie",     name: "Amazon Ireland" },
+  ca: { host: "www.amazon.ca",     name: "Amazon Canada" },
+  de: { host: "www.amazon.de",     name: "Amazon Germany" },
+  fr: { host: "www.amazon.fr",     name: "Amazon France" },
+  es: { host: "www.amazon.es",     name: "Amazon Spain" },
+  it: { host: "www.amazon.it",     name: "Amazon Italy" },
+  nl: { host: "www.amazon.nl",     name: "Amazon Netherlands" },
+  pl: { host: "www.amazon.pl",     name: "Amazon Poland" },
+  se: { host: "www.amazon.se",     name: "Amazon Sweden" },
+  be: { host: "www.amazon.com.be", name: "Amazon Belgium" },
+  jp: { host: "www.amazon.co.jp",  name: "Amazon Japan" }
+};
+// Which stores sell each format (from the KDP Bookshelf). The hardback isn't sold in Australia, Canada or Japan, so those readers get the US store for it.
+const FORMAT_STORES = {
+  paperback: ["au", "us", "uk", "ie", "ca", "de", "fr", "es", "it", "nl", "pl", "se", "be", "jp"],
+  hardback:  ["us", "uk", "ie", "de", "fr", "es", "it", "nl", "pl", "se", "be"]
+};
+// Visitor's country -> nearest store. Anything not listed goes to Amazon US, which ships worldwide.
+const COUNTRY_STORE = { AU: "au", NZ: "au", US: "us", GB: "uk", IE: "ie", CA: "ca", DE: "de", AT: "de", FR: "fr", ES: "es", IT: "it", NL: "nl", PL: "pl", SE: "se", BE: "be", JP: "jp" };
+const STORE_KEY = "bens-trivia-shop-store";
+
+var currentStore = "au";   // used until we know better (most readers are in Australia)
+
+function linkFor(format) {
+  var st = FORMAT_STORES[format].indexOf(currentStore) >= 0 ? currentStore : "us";   // format not sold here: fall back to the US store
+  return { url: "https://" + STORES[st].host + "/dp/" + ASIN[format], store: st };
+}
+function renderLinks() {
+  document.querySelectorAll(".shop-btn").forEach(function (a) {
+    var f = a.dataset.format, l = linkFor(f);
+    a.href = l.url;
+    var cap = document.querySelector('.shop-store[data-for="' + f + '"]');
+    if (cap) cap.textContent = "on " + STORES[l.store].name;
+  });
+  var sel = document.getElementById("shop-store");
+  if (sel) sel.value = currentStore;
+}
+(function setupStore() {
+  var sel = document.getElementById("shop-store");
+  sel.innerHTML = Object.keys(STORES).map(function (k) { return '<option value="' + k + '">' + STORES[k].name + '</option>'; }).join("");
+  sel.addEventListener("change", function () {
+    currentStore = sel.value;
+    try { localStorage.setItem(STORE_KEY, currentStore); } catch (e) {}
+    renderLinks();
+  });
+  var saved = null; try { saved = localStorage.getItem(STORE_KEY); } catch (e) {}
+  if (saved && STORES[saved]) { currentStore = saved; renderLinks(); return; }
+  renderLinks();
+  // first visit: guess the store from the visitor's country
+  var done = false;
+  var timer = setTimeout(function () { done = true; }, 2500);
+  fetch("https://ipapi.co/json/").then(function (r) { return r.json(); }).then(function (d) {
+    clearTimeout(timer);
+    if (done || !d || !d.country_code) return;
+    currentStore = COUNTRY_STORE[d.country_code] || "us";
+    renderLinks();
+  }).catch(function () {});
+})();
+document.querySelectorAll(".shop-btn").forEach(function (a) {
+  a.addEventListener("click", function () {
+    try { gtag("event", "book_click", { format: a.dataset.format, store: currentStore }); } catch (e) {}
+  });
+});
+
+// ---- menu + dev mode (same as the other pages) ----
+const DEV_MODE_KEY = "bens-trivia-dev-mode";
+if (location.search.includes("nodev")) {
+  sessionStorage.removeItem(DEV_MODE_KEY);
+} else {
+  if (location.search.includes("dev")) sessionStorage.setItem(DEV_MODE_KEY, "1");
+  if (sessionStorage.getItem(DEV_MODE_KEY) === "1") {
+    document.getElementById("venue-stats-link").style.display = "block";
+    document.getElementById("country-stats-link").style.display = "block";
+    document.getElementById("instagram-link").style.display = "block";
+  (function(){ var x=document.getElementById("exit-dev-link"); if(!x) return;
+    x.style.display="block";
+    x.addEventListener("click",function(e){ e.preventDefault(); try{ sessionStorage.removeItem("bens-trivia-dev-mode"); }catch(_){} location.replace(location.pathname); });
+  })();
+  }
+}
+
+const menuBtn = document.getElementById("menu-btn");
+const menuDropdown = document.getElementById("menu-dropdown");
+menuBtn.addEventListener("click", () => {
+  menuDropdown.style.display = menuDropdown.style.display === "flex" ? "none" : "flex";
+});
+document.addEventListener("click", e => {
+  if (!menuDropdown.contains(e.target) && !menuBtn.contains(e.target))
+    menuDropdown.style.display = "none";
+});
+
+
+
+// If the cover picture isn't uploaded yet, show a placeholder cover instead
+(function () {
+  var img = document.getElementById("shop-cover-img");
+  function fallback() {
+    var box = document.getElementById("shop-cover");
+    box.classList.add("is-placeholder");
+    box.innerHTML = '<div class="shop-ph"><span>The Big Fat</span><b>Quiz Book</b><span>2027</span></div>';
+  }
+  img.addEventListener("error", fallback);
+  if (img.complete && img.naturalWidth === 0) fallback();
+})();
+</script>
+<script>
+/* Sticky menu: the logo + menu bar stays on screen. On phones it slides away when you scroll down and back when you scroll up. */
+(function(){
+  var h=document.querySelector(".global-header"); if(!h) return;
+  var lastY=window.pageYOffset||0, ticking=false;
+  function onScroll(){
+    var y=window.pageYOffset||0;
+    h.classList.toggle("is-stuck",y>8);
+    if(window.innerWidth<900){
+      if(y>lastY+6&&y>140) h.classList.add("nav-hidden");
+      else if(y<lastY-6||y<60) h.classList.remove("nav-hidden");
+    } else h.classList.remove("nav-hidden");
+    lastY=y; ticking=false;
+  }
+  window.addEventListener("scroll",function(){ if(!ticking){ ticking=true; requestAnimationFrame(onScroll); } },{passive:true});
+})();
+</script>
+</body>
+</html>
