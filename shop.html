@@ -192,6 +192,9 @@ const STORE_KEY = "bens-trivia-shop-store";
 
 var currentStore = "au";   // used until we know better (most readers are in Australia)
 
+// Hardback ships from the US to stores that don't sell it. Estimates in the visitor's currency
+// (US$12.12 at about 1.51 AUD per USD; delivery about the same as the book, from Ben's checkout test; GST 10%).
+const IMPORT_EST = { au: { price: "A$18.28", ship: "A$20", gst: "A$4", total: "A$42" } };
 function linkFor(format) {
   var st = FORMAT_STORES[format].indexOf(currentStore) >= 0 ? currentStore : "us";   // format not sold here: fall back to the US store
   return { url: "https://" + STORES[st].host + "/dp/" + ASIN[format], store: st };
@@ -201,18 +204,20 @@ function renderLinks() {
     var f = a.dataset.format, l = linkFor(f);
     a.href = l.url;
     var cap = document.querySelector('.shop-store[data-for="' + f + '"]');
-    var price = PRICES[f][l.store];
+    var est = (l.store !== currentStore && IMPORT_EST[currentStore]) ? IMPORT_EST[currentStore] : null;
+    var price = est ? est.price : PRICES[f][l.store];
     var pr = document.querySelector('.shop-price[data-for="' + f + '"]');
-    if (pr) pr.textContent = price ? "about " + price : "";
-    if (cap) cap.textContent = "on " + STORES[l.store].name;
+    if (pr) pr.textContent = price ? "about " + price + (est ? " + delivery" : "") : "";
+    if (cap) cap.textContent = "on " + STORES[l.store].name + (est ? " (price converted)" : "");
   });
   // Format not sold in the visitor's store: it ships from the US, so say that delivery is extra
   var warn = document.getElementById("shop-warn");
   var hb = linkFor("hardback");
   if (hb.store !== currentStore) {
     warn.hidden = false;
-    warn.textContent = currentStore === "au"
-      ? "The hardback isn't sold on Amazon Australia, so it ships from overseas. Delivery to Australia and GST are extra, and together roughly double the price shown."
+    var est2 = IMPORT_EST[currentStore];
+    warn.textContent = est2
+      ? "The hardback isn't sold on Amazon Australia, so it ships from the US. Expect about " + est2.ship + " delivery and about " + est2.gst + " GST on top, roughly " + est2.total + " in total."
       : "The hardback isn't sold on " + STORES[currentStore].name + ", so it ships from the US. Delivery to your country is extra and can add a lot to the price shown.";
   } else { warn.hidden = true; }
   var sel = document.getElementById("shop-store");
