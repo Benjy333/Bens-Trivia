@@ -92,7 +92,7 @@
     .month-label { text-align: center; font-size: 0.8rem; opacity: 0.6; margin-top: -8px; }
     .global-footer { text-align: center; padding: 12px 8px 20px; font-size: 0.85rem; color: var(--neon-soft); opacity: 0.9; }
   </style>
-  <link rel="stylesheet" href="theme.css?v=59" />
+  <link rel="stylesheet" href="theme.css?v=60" />
 </head>
 <body>
   <header class="global-header">
@@ -152,7 +152,8 @@
             <div class="shop-opt"><a class="shop-btn" id="buy-paperback" data-format="paperback" target="_blank" rel="noopener noreferrer">Buy the paperback</a><span class="shop-store" data-for="paperback"></span></div>
             <div class="shop-opt"><a class="shop-btn alt" id="buy-hardback" data-format="hardback" target="_blank" rel="noopener noreferrer">Buy the hardback</a><span class="shop-store" data-for="hardback"></span></div>
           </div>
-          <div class="shop-note">Opens Amazon in a new tab. Price, delivery and returns are handled by Amazon.</div>
+          <div class="shop-warn" id="shop-warn" hidden></div>
+          <div class="shop-note">Prices are approximate and set by Amazon, with tax included where Amazon shows it. They can change, and Amazon handles delivery and returns. Opens Amazon in a new tab.</div>
         </div>
       </div>
 
@@ -187,6 +188,12 @@ const FORMAT_STORES = {
 };
 // Visitor's country -> nearest store. Anything not listed goes to Amazon US, which ships worldwide.
 const COUNTRY_STORE = { AU: "au", NZ: "au", US: "us", GB: "uk", IE: "ie", CA: "ca", DE: "de", AT: "de", FR: "fr", ES: "es", IT: "it", NL: "nl", PL: "pl", SE: "se", BE: "be", JP: "jp" };
+// Approximate prices, in each store's own currency, as shoppers see them (tax included where Amazon shows it).
+// Taken from the KDP pricing tables. Edit a number here if you change a price on Amazon.
+const PRICES = {
+  paperback: { au: "A$11.73", us: "US$5.22", ca: "CA$7.45", uk: "\u00a34.30", ie: "\u20ac4.76", de: "\u20ac5.09", fr: "\u20ac5.02", es: "\u20ac4.95", it: "\u20ac4.95", nl: "\u20ac5.19", be: "\u20ac5.05", pl: "22.66 z\u0142", se: "56.70 kr", jp: "\u00a51,025" },
+  hardback:  { us: "US$12.12", uk: "\u00a39.16", ie: "\u20ac10.45", de: "\u20ac11.18", fr: "\u20ac11.02", es: "\u20ac10.87", it: "\u20ac10.87", nl: "\u20ac11.39", be: "\u20ac11.08", pl: "49.62 z\u0142", se: "121.88 kr" }
+};
 const STORE_KEY = "bens-trivia-shop-store";
 
 var currentStore = "au";   // used until we know better (most readers are in Australia)
@@ -200,8 +207,18 @@ function renderLinks() {
     var f = a.dataset.format, l = linkFor(f);
     a.href = l.url;
     var cap = document.querySelector('.shop-store[data-for="' + f + '"]');
-    if (cap) cap.textContent = "on " + STORES[l.store].name;
+    var price = PRICES[f][l.store];
+    if (cap) cap.innerHTML = (price ? "<b>about " + price + "</b><br>" : "") + "on " + STORES[l.store].name;
   });
+  // Format not sold in the visitor's store: it ships from the US, so say that delivery is extra
+  var warn = document.getElementById("shop-warn");
+  var hb = linkFor("hardback");
+  if (hb.store !== currentStore) {
+    warn.hidden = false;
+    warn.textContent = currentStore === "au"
+      ? "The hardback isn't sold on Amazon Australia, so it ships from overseas. Delivery to Australia and GST are extra, and together roughly double the price shown."
+      : "The hardback isn't sold on " + STORES[currentStore].name + ", so it ships from the US. Delivery to your country is extra and can add a lot to the price shown.";
+  } else { warn.hidden = true; }
   var sel = document.getElementById("shop-store");
   if (sel) sel.value = currentStore;
 }
