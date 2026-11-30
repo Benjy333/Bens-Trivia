@@ -92,7 +92,7 @@
     .month-label { text-align: center; font-size: 0.8rem; opacity: 0.6; margin-top: -8px; }
     .global-footer { text-align: center; padding: 12px 8px 20px; font-size: 0.85rem; color: var(--neon-soft); opacity: 0.9; }
   </style>
-  <link rel="stylesheet" href="theme.css?v=60" />
+  <link rel="stylesheet" href="theme.css?v=61" />
 </head>
 <body>
   <header class="global-header">
@@ -123,15 +123,6 @@
     <div class="stats-shell">
 
       <div class="card shop-card" id="shop-book">
-        <div class="shop-coverwrap">
-          <div class="shop-cover" id="shop-cover">
-            <img src="images/book-cover-hardback.jpg" alt="Cover of the hardback" width="600" height="924" id="shop-cover-img">
-          </div>
-          <div class="shop-tabs" id="shop-tabs" hidden>
-            <button type="button" data-cover="paperback" aria-pressed="true">Paperback cover</button>
-            <button type="button" data-cover="hardback" aria-pressed="false">Hardback cover</button>
-          </div>
-        </div>
 
         <div class="shop-info">
           <div class="shop-kicker">New: the book</div>
@@ -148,10 +139,26 @@
           </ul>
 
           <div class="shop-where"><label for="shop-store">Buying from</label> <select id="shop-store" class="venue-picker"></select></div>
-          <div class="shop-buy">
-            <div class="shop-opt"><a class="shop-btn" id="buy-paperback" data-format="paperback" target="_blank" rel="noopener noreferrer">Buy the paperback</a><span class="shop-store" data-for="paperback"></span></div>
-            <div class="shop-opt"><a class="shop-btn alt" id="buy-hardback" data-format="hardback" target="_blank" rel="noopener noreferrer">Buy the hardback</a><span class="shop-store" data-for="hardback"></span></div>
+        </div>
+
+        <div class="shop-formats">
+          <div class="shop-format">
+            <div class="shop-fname">Paperback</div>
+            <div class="shop-cover" data-cover="paperback"><img src="images/book-cover-paperback.jpg" alt="Cover of the paperback" width="600" height="899"></div>
+            <div class="shop-price" data-for="paperback"></div>
+            <a class="shop-btn" id="buy-paperback" data-format="paperback" target="_blank" rel="noopener noreferrer">Buy paperback</a>
+            <span class="shop-store" data-for="paperback"></span>
           </div>
+          <div class="shop-format">
+            <div class="shop-fname">Hardback</div>
+            <div class="shop-cover" data-cover="hardback"><img src="images/book-cover-hardback.jpg" alt="Cover of the hardback" width="600" height="924"></div>
+            <div class="shop-price" data-for="hardback"></div>
+            <a class="shop-btn alt" id="buy-hardback" data-format="hardback" target="_blank" rel="noopener noreferrer">Buy hardback</a>
+            <span class="shop-store" data-for="hardback"></span>
+          </div>
+        </div>
+
+        <div class="shop-foot">
           <div class="shop-warn" id="shop-warn" hidden></div>
           <div class="shop-note">Prices are approximate and set by Amazon, with tax included where Amazon shows it. They can change, and Amazon handles delivery and returns. Opens Amazon in a new tab.</div>
         </div>
@@ -208,7 +215,9 @@ function renderLinks() {
     a.href = l.url;
     var cap = document.querySelector('.shop-store[data-for="' + f + '"]');
     var price = PRICES[f][l.store];
-    if (cap) cap.innerHTML = (price ? "<b>about " + price + "</b><br>" : "") + "on " + STORES[l.store].name;
+    var pr = document.querySelector('.shop-price[data-for="' + f + '"]');
+    if (pr) pr.textContent = price ? "about " + price : "";
+    if (cap) cap.textContent = "on " + STORES[l.store].name;
   });
   // Format not sold in the visitor's store: it ships from the US, so say that delivery is extra
   var warn = document.getElementById("shop-warn");
@@ -278,35 +287,16 @@ document.addEventListener("click", e => {
 
 
 
-// Covers: show whichever cover pictures are uploaded. Two covers get a switch; none shows a placeholder.
-(function () {
-  var COVERS = { paperback: "images/book-cover-paperback.jpg", hardback: "images/book-cover-hardback.jpg" };
-  var ALT = { paperback: "Cover of the paperback", hardback: "Cover of the hardback" };
-  var box = document.getElementById("shop-cover"), img = document.getElementById("shop-cover-img");
-  var tabs = document.getElementById("shop-tabs");
-  var have = [], pending = 2;
-  function show(f) {
-    img.src = COVERS[f]; img.alt = ALT[f];
-    tabs.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.cover === f ? "true" : "false"); });
+// If a cover picture is missing, show a plain placeholder in its place
+document.querySelectorAll(".shop-cover img").forEach(function (img) {
+  function fallback() {
+    var box = img.parentNode;
+    box.classList.add("is-placeholder");
+    box.innerHTML = '<div class="shop-ph"><span>The Big Fat</span><b>Quiz of the Year</b><span>2027</span></div>';
   }
-  function done() {
-    if (--pending > 0) return;
-    if (!have.length) {
-      box.classList.add("is-placeholder");
-      box.innerHTML = '<div class="shop-ph"><span>The Big Fat</span><b>Quiz of the Year</b><span>2027</span></div>';
-      return;
-    }
-    show(have[0]);
-    if (have.length > 1) tabs.hidden = false;
-  }
-  ["paperback", "hardback"].forEach(function (f) {
-    var t = new Image();
-    t.onload = function () { have.push(f); have.sort(function (a, b) { return a === "paperback" ? -1 : 1; }); done(); };
-    t.onerror = done;
-    t.src = COVERS[f];
-  });
-  tabs.querySelectorAll("button").forEach(function (b) { b.addEventListener("click", function () { show(b.dataset.cover); }); });
-})();
+  img.addEventListener("error", fallback);
+  if (img.complete && img.naturalWidth === 0) fallback();
+});
 </script>
 <script>
 /* Sticky menu: the logo + menu bar stays on screen. On phones it slides away when you scroll down and back when you scroll up. */
