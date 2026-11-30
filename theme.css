@@ -712,9 +712,11 @@ select.quiz-picker,select.venue-picker{flex:0 1 auto!important;width:auto!import
 .shop-ph{display:flex;flex-direction:column;gap:2px;align-items:center;text-align:center;color:#FFF3DD;background:#6F0C0F;line-height:1.1;padding:18px 12px;height:84%;justify-content:center;aspect-ratio:2/3;}
 .shop-ph span{font-family:'Poppins',Arial,sans-serif;font-size:.55rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;}
 .shop-ph b{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:1rem;text-transform:uppercase;}
-.shop-name{font-family:'Poppins',Arial,sans-serif!important;font-weight:800!important;font-size:1.12rem!important;line-height:1.2;letter-spacing:0!important;text-transform:none!important;color:var(--t-ink)!important;margin:0!important;}
+.shop-name{font-family:'Poppins',Arial,sans-serif!important;font-weight:800!important;font-size:1.08rem!important;line-height:1.2;text-wrap:balance;letter-spacing:0!important;text-transform:none!important;color:var(--t-ink)!important;margin:0!important;}
 .shop-name span{display:block;font-weight:600;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--t-link);margin-top:3px;}
 .shop-price{font-weight:800;font-size:1rem;color:var(--t-ink);min-height:1.3em;}
+.shop-main{white-space:nowrap;}
+.shop-plus{font-weight:600;font-size:.8rem;white-space:nowrap;}
 .shop-desc{font-size:.8rem;line-height:1.55;color:var(--t-ink);margin:0 0 4px;flex:1 1 auto;}
 .shop-store{font-size:.72rem;color:var(--t-link);letter-spacing:.03em;min-height:1em;}
 .shop-btn{display:block;width:100%;margin-top:6px;padding:12px 16px;border-radius:12px;background:#6F0C0F;color:#FFF3DD!important;border:1.5px solid #6F0C0F;font-weight:800;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;text-align:center;cursor:pointer;box-sizing:border-box;}
