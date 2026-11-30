@@ -730,3 +730,12 @@ select.quiz-picker,select.venue-picker{flex:0 1 auto!important;width:auto!import
   .shop-grid{grid-template-columns:minmax(0,340px);gap:20px;}
   .shop-cover{height:190px;}
 }
+
+/* ===== Hall of Fame (Brisbane's Smartest Venue 2026) ===== */
+.hof-crown{text-align:center;margin:2px 0 18px;padding:20px 16px 18px;border:1.5px solid var(--t-ink);border-radius:16px;background:#FFF3DD;box-shadow:4px 4px 0 rgba(71,8,10,.45);}
+.hof-trophy{font-size:2.2rem;line-height:1;margin-bottom:6px;}
+.hof-year{font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--t-link);display:flex;align-items:center;justify-content:center;gap:2px;flex-wrap:wrap;}
+.hof-winner:not(#x):not(#y){font-family:var(--t-display)!important;font-weight:400!important;font-size:2.3rem;line-height:1.1;letter-spacing:.02em;text-transform:uppercase;color:#6F0C0F;margin:6px 0 8px;}
+.hof-msg{margin:0 auto;max-width:44ch;font-size:.9rem;line-height:1.55;color:var(--t-ink);}
+.hof-note{font-size:.76rem;color:var(--t-ink);opacity:.8;margin-top:12px;line-height:1.5;}
+@media (max-width:480px){.hof-winner{font-size:1.9rem;}}
