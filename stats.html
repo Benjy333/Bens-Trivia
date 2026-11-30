@@ -12,7 +12,7 @@
   </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Quiz Stats · Ben's Trivia</title>
+  <title>Stats · Ben's Trivia</title>
   <meta name="robots" content="noindex, nofollow" />
   <link rel="stylesheet" href="style.css" />
   <link rel="icon" href="favicon.ico" sizes="any">
@@ -172,7 +172,7 @@
     }
     #stats-signup-status { font-size: 0.8rem; margin-top: 8px; min-height: 18px; }
   </style>
-  <link rel="stylesheet" href="theme.css?v=58" />
+  <link rel="stylesheet" href="theme.css?v=63" />
   <style>
     /* two views on one page: Quiz Stats (default) and Leaderboard (#leaderboard) */
     body.view-lb [data-view="stats"]{display:none!important}
@@ -191,7 +191,7 @@
     </div>
     <nav class="menu-dropdown" id="menu-dropdown">
       <a href="/">Play Quiz</a>
-      <a href="stats.html" class="active" data-tab="stats">Quiz Stats</a>
+      <a href="stats.html" class="active" data-tab="stats">Stats</a>
       <a href="stats.html#leaderboard" data-tab="lb">Leaderboard</a>
       <a href="shop.html">Shop</a>
       <a href="venues.html" id="venue-stats-link" style="display:none;">Venues</a>
@@ -201,7 +201,7 @@
     </nav>
   </header>
   <div class="header-row-bottom">
-    <h1 class="page-title">Quiz Stats</h1>
+    <h1 class="page-title">Stats</h1>
   </div>
 
   <main>
@@ -282,7 +282,7 @@
     </div>
   </main>
 
-  <footer class="global-footer">Made by Ben · Quiz Stats</footer>
+  <footer class="global-footer">Made by Ben · Stats</footer>
 
 <script>
 const SUPA_URL = "https://cxgndxmvyerwejwyitrf.supabase.co";
@@ -943,14 +943,14 @@ const VENUE_NAMES = { "xxxx-brewery": "XXXX Brewery", "the-brisbane-channel": "T
 </script>
 <script>
 (function(){
-  var TITLES={stats:'Quiz Stats',lb:'Leaderboard'};
+  var TITLES={stats:'Stats',lb:'Leaderboard'};
   function view(){return location.hash==='#leaderboard'?'lb':'stats';}
   function apply(){
     var v=view(), b=document.body;
     b.classList.toggle('view-lb',v==='lb'); b.classList.toggle('view-stats',v==='stats');
     var lab=document.querySelector('label[for="quiz-picker"]'); if(lab) lab.textContent=v==='lb'?'Top scores for:':'Showing stats for:';
     var h=document.querySelector('.page-title'); if(h) h.textContent=TITLES[v];
-    document.title=(v==='lb'?'Leaderboard':'Quiz Stats')+" \u00B7 Ben's Trivia";
+    document.title=(v==='lb'?'Leaderboard':'Stats')+" \u00B7 Ben's Trivia";
     document.querySelectorAll('#menu-dropdown a[data-tab]').forEach(function(a){a.classList.toggle('active',a.getAttribute('data-tab')===v);});
   }
   document.querySelectorAll('#menu-dropdown a[data-tab]').forEach(function(a){
