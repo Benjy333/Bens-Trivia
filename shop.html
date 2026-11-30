@@ -92,7 +92,7 @@
     .month-label { text-align: center; font-size: 0.8rem; opacity: 0.6; margin-top: -8px; }
     .global-footer { text-align: center; padding: 12px 8px 20px; font-size: 0.85rem; color: var(--neon-soft); opacity: 0.9; }
   </style>
-  <link rel="stylesheet" href="theme.css?v=61" />
+  <link rel="stylesheet" href="theme.css?v=63" />
 </head>
 <body>
   <header class="global-header">
@@ -122,50 +122,37 @@
   <main>
     <div class="stats-shell">
 
-      <div class="card shop-card" id="shop-book">
+      <div class="shop-wrap" id="shop-book">
 
-        <div class="shop-info">
-          <div class="shop-kicker">New: the book</div>
-          <h2 class="shop-title">The Big Fat Quiz of the Year 2027</h2>
-          <p class="shop-tag">30 Sundays of the Big Fat Quiz, in one book.</p>
-          <p class="shop-text">Movies, music, science, sport, wordplay and the kind of general knowledge that wins pub arguments. Every question was played by real people online in 2026, so every one comes with a difficulty rating you can trust.</p>
-          <p class="shop-text">Take it on solo, pass it around at Christmas, or go head to head with the person who thinks they know everything.</p>
+        <div class="shop-where"><label for="shop-store">Buying from</label> <select id="shop-store" class="venue-picker"></select></div>
 
-          <ul class="shop-points">
-            <li>750 questions across 30 quizzes</li>
-            <li>4 difficulty bands, from Easy to Brutal</li>
-            <li>The 10 hardest questions of the year, ranked</li>
-            <li>Answers, fun facts and a year scoreboard</li>
-          </ul>
+        <div class="shop-grid">
 
-          <div class="shop-where"><label for="shop-store">Buying from</label> <select id="shop-store" class="venue-picker"></select></div>
-        </div>
-
-        <div class="shop-formats">
-          <div class="shop-format">
-            <div class="shop-fname">Paperback</div>
-            <div class="shop-cover" data-cover="paperback"><img src="images/book-cover-paperback.jpg" alt="Cover of the paperback" width="600" height="899"></div>
+          <article class="shop-item">
+            <div class="shop-cover" data-cover="paperback"><img src="images/book-cover-paperback.jpg" alt="The Big Fat Quiz of the Year 2027, paperback cover" width="600" height="899"></div>
+            <h2 class="shop-name">The Big Fat Quiz of the Year 2027 <span>Paperback</span></h2>
             <div class="shop-price" data-for="paperback"></div>
-            <a class="shop-btn" id="buy-paperback" data-format="paperback" target="_blank" rel="noopener noreferrer">Buy paperback</a>
+            <p class="shop-desc">30 Sundays of the Big Fat Quiz in one book. 750 questions, four difficulty bands, the 10 hardest of the year ranked, plus answers and fun facts.</p>
             <span class="shop-store" data-for="paperback"></span>
-          </div>
-          <div class="shop-format">
-            <div class="shop-fname">Hardback</div>
-            <div class="shop-cover" data-cover="hardback"><img src="images/book-cover-hardback.jpg" alt="Cover of the hardback" width="600" height="924"></div>
+            <a class="shop-btn" id="buy-paperback" data-format="paperback" target="_blank" rel="noopener noreferrer">Buy paperback</a>
+          </article>
+
+          <article class="shop-item">
+            <div class="shop-cover" data-cover="hardback"><img src="images/book-cover-hardback.jpg" alt="The Big Fat Quiz of the Year 2027, hardback cover" width="600" height="924"></div>
+            <h2 class="shop-name">The Big Fat Quiz of the Year 2027 <span>Hardback</span></h2>
             <div class="shop-price" data-for="hardback"></div>
-            <a class="shop-btn alt" id="buy-hardback" data-format="hardback" target="_blank" rel="noopener noreferrer">Buy hardback</a>
+            <p class="shop-desc">The same book in a hard cover. Made to last, and made to be left on the coffee table for your guests to argue over.</p>
             <span class="shop-store" data-for="hardback"></span>
-          </div>
+            <div class="shop-warn" id="shop-warn" hidden></div>
+            <a class="shop-btn" id="buy-hardback" data-format="hardback" target="_blank" rel="noopener noreferrer">Buy hardback</a>
+          </article>
+
         </div>
 
-        <div class="shop-foot">
-          <div class="shop-warn" id="shop-warn" hidden></div>
-          <div class="shop-note">Prices are approximate and set by Amazon, with tax included where Amazon shows it. They can change, and Amazon handles delivery and returns. Opens Amazon in a new tab.</div>
-        </div>
+        <div class="shop-note">Prices are approximate and set by Amazon, with tax included where Amazon shows it. They can change, and Amazon handles delivery and returns. Opens Amazon in a new tab.</div>
       </div>
 
-    </div>
-  </main>
+    </main>
 
   <footer class="global-footer">Made by Ben · <a href="/">Play the quiz</a></footer>
 
