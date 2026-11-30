@@ -12,13 +12,15 @@
   </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Shop · The Big Fat Quiz Book 2027 | Ben's Trivia</title>
-  <meta name="description" content="The Big Fat Quiz Book 2027: 30 quizzes, 750 questions and an answer with a fun fact for every one. Available in paperback and hardback on Amazon." />
-  <meta property="og:title" content="The Big Fat Quiz Book 2027 | Ben's Trivia" />
-  <meta property="og:description" content="30 quizzes, 750 questions, every answer explained. Paperback and hardback on Amazon." />
+  <title>Shop · The Big Fat Quiz of the Year 2027 | Ben's Trivia</title>
+  <meta name="description" content="The Big Fat Quiz of the Year 2027 by Ben's Trivia: 750 questions across 30 quizzes, with answers, fun facts and a year scoreboard. Paperback and hardback on Amazon." />
+  <meta property="og:title" content="The Big Fat Quiz of the Year 2027 | Ben's Trivia" />
+  <meta property="og:description" content="750 questions across 30 quizzes, with answers, fun facts and a year scoreboard. Paperback and hardback on Amazon." />
   <meta property="og:url" content="https://benstrivia.com/shop.html" />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://benstrivia.com/images/og-icon-180.png" />
+  <meta property="og:image" content="https://benstrivia.com/images/book-cover-paperback.jpg" />
+  <meta property="og:image:width" content="600" />
+  <meta property="og:image:height" content="899" />
   <link rel="stylesheet" href="style.css" />
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
@@ -90,7 +92,7 @@
     .month-label { text-align: center; font-size: 0.8rem; opacity: 0.6; margin-top: -8px; }
     .global-footer { text-align: center; padding: 12px 8px 20px; font-size: 0.85rem; color: var(--neon-soft); opacity: 0.9; }
   </style>
-  <link rel="stylesheet" href="theme.css?v=58" />
+  <link rel="stylesheet" href="theme.css?v=59" />
 </head>
 <body>
   <header class="global-header">
@@ -121,21 +123,28 @@
     <div class="stats-shell">
 
       <div class="card shop-card" id="shop-book">
-        <div class="shop-cover" id="shop-cover">
-          <img src="images/book-cover.jpg" alt="Cover of The Big Fat Quiz Book 2027" width="400" height="600" id="shop-cover-img">
+        <div class="shop-coverwrap">
+          <div class="shop-cover" id="shop-cover">
+            <img src="images/book-cover-hardback.jpg" alt="Cover of the hardback" width="600" height="924" id="shop-cover-img">
+          </div>
+          <div class="shop-tabs" id="shop-tabs" hidden>
+            <button type="button" data-cover="paperback" aria-pressed="true">Paperback cover</button>
+            <button type="button" data-cover="hardback" aria-pressed="false">Hardback cover</button>
+          </div>
         </div>
 
         <div class="shop-info">
           <div class="shop-kicker">New: the book</div>
-          <h2 class="shop-title">The Big Fat Quiz Book 2027</h2>
-          <p class="shop-tag">30 quizzes. 750 questions. Every answer explained.</p>
-          <p class="shop-text">Every Big Fat Sunday Quiz from the year, in one book you can take to the pub, the car or the Christmas table. Each quiz is laid out across a spread, and the answers come straight after it, each with a fun fact.</p>
+          <h2 class="shop-title">The Big Fat Quiz of the Year 2027</h2>
+          <p class="shop-tag">30 Sundays of the Big Fat Quiz, in one book.</p>
+          <p class="shop-text">Movies, music, science, sport, wordplay and the kind of general knowledge that wins pub arguments. Every question was played by real people online in 2026, so every one comes with a difficulty rating you can trust.</p>
+          <p class="shop-text">Take it on solo, pass it around at Christmas, or go head to head with the person who thinks they know everything.</p>
 
           <ul class="shop-points">
-            <li>30 full quizzes of 25 questions, from Easy to Brutal</li>
-            <li>A fun fact with every answer</li>
-            <li>A scoreboard to keep track of the whole book</li>
-            <li>The Hall of Hardest: the questions that beat the most players</li>
+            <li>750 questions across 30 quizzes</li>
+            <li>4 difficulty bands, from Easy to Brutal</li>
+            <li>The 10 hardest questions of the year, ranked</li>
+            <li>Answers, fun facts and a year scoreboard</li>
           </ul>
 
           <div class="shop-where"><label for="shop-store">Buying from</label> <select id="shop-store" class="venue-picker"></select></div>
@@ -252,16 +261,34 @@ document.addEventListener("click", e => {
 
 
 
-// If the cover picture isn't uploaded yet, show a placeholder cover instead
+// Covers: show whichever cover pictures are uploaded. Two covers get a switch; none shows a placeholder.
 (function () {
-  var img = document.getElementById("shop-cover-img");
-  function fallback() {
-    var box = document.getElementById("shop-cover");
-    box.classList.add("is-placeholder");
-    box.innerHTML = '<div class="shop-ph"><span>The Big Fat</span><b>Quiz Book</b><span>2027</span></div>';
+  var COVERS = { paperback: "images/book-cover-paperback.jpg", hardback: "images/book-cover-hardback.jpg" };
+  var ALT = { paperback: "Cover of the paperback", hardback: "Cover of the hardback" };
+  var box = document.getElementById("shop-cover"), img = document.getElementById("shop-cover-img");
+  var tabs = document.getElementById("shop-tabs");
+  var have = [], pending = 2;
+  function show(f) {
+    img.src = COVERS[f]; img.alt = ALT[f];
+    tabs.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.cover === f ? "true" : "false"); });
   }
-  img.addEventListener("error", fallback);
-  if (img.complete && img.naturalWidth === 0) fallback();
+  function done() {
+    if (--pending > 0) return;
+    if (!have.length) {
+      box.classList.add("is-placeholder");
+      box.innerHTML = '<div class="shop-ph"><span>The Big Fat</span><b>Quiz of the Year</b><span>2027</span></div>';
+      return;
+    }
+    show(have[0]);
+    if (have.length > 1) tabs.hidden = false;
+  }
+  ["paperback", "hardback"].forEach(function (f) {
+    var t = new Image();
+    t.onload = function () { have.push(f); have.sort(function (a, b) { return a === "paperback" ? -1 : 1; }); done(); };
+    t.onerror = done;
+    t.src = COVERS[f];
+  });
+  tabs.querySelectorAll("button").forEach(function (b) { b.addEventListener("click", function () { show(b.dataset.cover); }); });
 })();
 </script>
 <script>
