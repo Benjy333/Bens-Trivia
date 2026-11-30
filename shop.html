@@ -92,7 +92,7 @@
     .month-label { text-align: center; font-size: 0.8rem; opacity: 0.6; margin-top: -8px; }
     .global-footer { text-align: center; padding: 12px 8px 20px; font-size: 0.85rem; color: var(--neon-soft); opacity: 0.9; }
   </style>
-  <link rel="stylesheet" href="theme.css?v=63" />
+  <link rel="stylesheet" href="theme.css?v=65" />
 </head>
 <body>
   <header class="global-header">
@@ -207,7 +207,11 @@ function renderLinks() {
     var est = (l.store !== currentStore && IMPORT_EST[currentStore]) ? IMPORT_EST[currentStore] : null;
     var price = est ? est.price : PRICES[f][l.store];
     var pr = document.querySelector('.shop-price[data-for="' + f + '"]');
-    if (pr) pr.textContent = price ? "about " + price + (est ? " + delivery" : "") : "";
+    if (pr) {
+      pr.textContent = "";
+      if (price) { var mn = document.createElement("span"); mn.className = "shop-main"; mn.textContent = "about " + price; pr.appendChild(mn); }
+      if (price && est) { var ex = document.createElement("span"); ex.className = "shop-plus"; ex.textContent = " + about " + est.ship + " delivery"; pr.appendChild(ex); }
+    }
     if (cap) cap.textContent = "on " + STORES[l.store].name + (est ? " (price converted)" : "");
   });
   // Format not sold in the visitor's store: it ships from the US, so say that delivery is extra
