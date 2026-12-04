@@ -739,3 +739,8 @@ select.quiz-picker,select.venue-picker{flex:0 1 auto!important;width:auto!import
 .hof-msg{margin:0 auto;max-width:44ch;font-size:.9rem;line-height:1.55;color:var(--t-ink);}
 .hof-note{font-size:.76rem;color:var(--t-ink);opacity:.8;margin-top:12px;line-height:1.5;}
 @media (max-width:480px){.hof-winner{font-size:1.9rem;}}
+
+.hof-crown{display:grid!important;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:22px;align-items:center;text-align:left;}
+.hof-crown .hof-text{text-align:center;}
+.hof-img{display:block;width:100%;height:auto;border:2px solid var(--t-ink);border-radius:12px;box-shadow:3px 3px 0 rgba(71,8,10,.45);}
+@media (max-width:700px){.hof-crown{grid-template-columns:1fr!important;gap:14px;}.hof-img{max-width:230px;margin:0 auto;}}
