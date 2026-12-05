@@ -748,3 +748,15 @@ select.quiz-picker,select.venue-picker{flex:0 1 auto!important;width:auto!import
   .hof-msg{font-size:.9rem;}
         .hof-help{top:22px;right:22px;background:rgba(255,243,221,.92)!important;}
 }
+
+/* ===== "New" highlight for the Shop tab + home page strip ===== */
+.shop-new .menu-dropdown a[href="shop.html"]{position:relative;}
+.shop-new .menu-dropdown a[href="shop.html"]::after{content:"NEW";position:absolute;top:-9px;right:-10px;padding:2px 5px;border-radius:999px;background:#6F0C0F;color:#FFF3DD;font-size:.5rem;font-weight:700;letter-spacing:.08em;line-height:1.2;pointer-events:none;}
+.shop-promo{display:none;align-items:center;gap:12px;margin:0 0 18px;padding:12px 16px;border:1.5px solid var(--t-ink);border-radius:14px;background:#FFF3DD;box-shadow:3px 3px 0 rgba(71,8,10,.4);color:var(--t-ink)!important;text-decoration:none;font-size:.86rem;line-height:1.35;}
+.shop-new .shop-promo{display:flex;}
+.shop-promo:hover{background:#FFF9EE;}
+.shop-promo-tag{flex:none;padding:4px 9px;border-radius:999px;background:#6F0C0F;color:#FFF3DD;font-size:.64rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;}
+.shop-promo-text{flex:1;min-width:0;}
+.shop-promo-text b{font-weight:700;}
+.shop-promo-go{flex:none;font-size:1.1rem;font-weight:700;color:#6F0C0F;}
+@media (min-width:900px){.shop-new .menu-dropdown a[href="shop.html"]::after{top:calc(50% - 30px);right:-12px;font-size:.55rem;}}
