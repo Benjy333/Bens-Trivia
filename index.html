@@ -258,7 +258,7 @@
     #bsv-venues[open] > summary::after { content:" \25B4"; }
   </style>
 
-  <link rel="stylesheet" href="theme.css?v=77" />
+  <link rel="stylesheet" href="theme.css?v=78" />
 <script>
 /* "New" highlight for the Shop tab: shows until the visitor opens the shop (or after 20 Dec 2026) */
 (function(){var K="bens-trivia-shop-seen",live=Date.now()<new Date("2026-12-20T00:00:00+10:00").getTime(),seen=false;
@@ -342,31 +342,26 @@ if(live&&!seen)document.documentElement.classList.add("shop-new");})();
         </div>
         <div id="signup-status" style="font-size:0.8rem;margin-top:8px;min-height:18px;"></div>
       </div>
-  <a class="shop-promo" id="shop-promo" href="shop.html">
-    <span class="shop-promo-tag">New</span>
-    <span class="shop-promo-text"><b>The Big Fat Quiz of the Year 2027</b> book is out. Visit the Shop</span>
-    <span class="shop-promo-go" aria-hidden="true">&rarr;</span>
-  </a>
-  <section class="card quiz-shell" id="bsv-teaser" style="margin-bottom:18px;padding:0;">
-    <details id="bsv-banner">
-      <summary class="bsv-sum"><span class="bsv-sum-name">Brisbane's Smartest Venue</span><span class="bsv-sum-week" id="bsv-sum-week">Winner crowned</span></summary>
-      <div class="bsv-banner-body">
-    <div style="text-align:center;margin:4px 0 10px;font-size:0.78rem;opacity:0.85;"><button type="button" class="bsv-help" aria-label="How Brisbane's Smartest Venue works" aria-haspopup="dialog" style="margin:0 8px 0 0;">?</button>How it worked</div>
-    <div style="text-align:center;font-size:0.82rem;opacity:0.75;margin:0 auto 14px;max-width:420px;line-height:1.45;">Congratulations to Soapbox Brewery, Brisbane's Smartest Venue 2026! The 6 week competition ran from 18th of October to 28th of November.</div>
-    <div id="bsv-countdown" style="text-align:center;margin:0 0 16px;padding:12px 8px;border-radius:14px;border:1px solid rgba(150,208,255,0.25);background:radial-gradient(circle at top left,#12335a 0,#020a16 70%);">
-      <div id="bsv-count-main" style="font-family:'Orbitron',sans-serif;font-size:clamp(1.7rem,9vw,2.4rem);font-weight:700;line-height:1.1;color:var(--neon-soft);text-shadow:0 0 12px var(--neon-soft);">—</div>
-      <div id="bsv-count-label" style="font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;opacity:0.7;margin-top:4px;"></div>
-    </div>
-    <div style="text-align:center;">
-      <details id="bsv-venues">
-        <summary class="bsv-pill">🏟️ <b>6</b> venues competed</summary>
-        <div id="bsv-teaser-list" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px 14px;margin-top:12px;text-align:left;"></div>
-      </details>
-    </div>
-    <div style="text-align:center;margin-top:14px;"><a class="bsv-rank-link" href="stats.html#leaderboard">See live rankings</a></div>
-      </div>
-    </details>
-  </section>
+  <div class="home-cards">
+    <a class="home-card" href="shop.html" id="shop-card">
+      <img class="home-card-img" src="images/book-cover-thumb.jpg" alt="The Big Fat Quiz of the Year 2027 book cover" width="240" height="360">
+      <span class="home-card-body">
+        <span class="home-card-tag"><span class="home-card-new">New</span>The book</span>
+        <span class="home-card-title">The Big Fat Quiz of the Year 2027</span>
+        <span class="home-card-text">30 Sundays of the quiz, in paperback or hardback.</span>
+        <span class="home-card-go">Visit the Shop &rarr;</span>
+      </span>
+    </a>
+    <a class="home-card" href="stats.html#leaderboard" id="winner-card">
+      <img class="home-card-img home-card-photo" src="images/hall-of-fame-thumb.jpg" alt="Soapbox Brewery with the Brisbane's Smartest Venue 2026 award" width="280" height="350">
+      <span class="home-card-body">
+        <span class="home-card-tag">Brisbane's Smartest Venue 2026</span>
+        <span class="home-card-title">Soapbox Brewery</span>
+        <span class="home-card-text">Congratulations on coming first!</span>
+        <span class="home-card-go">See the Hall of Fame &rarr;</span>
+      </span>
+    </a>
+  </div>
     <section class="game-card card quiz-shell">
       <div class="quiz-container" id="quiz-container">
         <div class="quiz-loading-placeholder" id="quiz-loading-placeholder">
