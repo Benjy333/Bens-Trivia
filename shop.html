@@ -92,7 +92,13 @@
     .month-label { text-align: center; font-size: 0.8rem; opacity: 0.6; margin-top: -8px; }
     .global-footer { text-align: center; padding: 12px 8px 20px; font-size: 0.85rem; color: var(--neon-soft); opacity: 0.9; }
   </style>
-  <link rel="stylesheet" href="theme.css?v=70" />
+  <link rel="stylesheet" href="theme.css?v=77" />
+<script>
+/* "New" highlight for the Shop tab: shows until the visitor opens the shop (or after 20 Dec 2026) */
+(function(){var K="bens-trivia-shop-seen",live=Date.now()<new Date("2026-12-20T00:00:00+10:00").getTime(),seen=false;
+try{if(/shop(\.html)?\/?$/.test(location.pathname))localStorage.setItem(K,"1");seen=!!localStorage.getItem(K);}catch(e){}
+if(live&&!seen)document.documentElement.classList.add("shop-new");})();
+</script>
 </head>
 <body>
   <header class="global-header">
@@ -209,8 +215,8 @@ function renderLinks() {
     var pr = document.querySelector('.shop-price[data-for="' + f + '"]');
     if (pr) {
       pr.textContent = "";
-      if (price) { var mn = document.createElement("span"); mn.className = "shop-main"; mn.textContent = "about " + price; pr.appendChild(mn); }
-      if (price && est) { var ex = document.createElement("span"); ex.className = "shop-plus"; ex.textContent = " + about " + est.ship + " delivery"; pr.appendChild(ex); }
+      if (price) { var mn = document.createElement("span"); mn.className = "shop-main"; mn.textContent = price; pr.appendChild(mn); }
+      if (price && est) { var ex = document.createElement("span"); ex.className = "shop-plus"; ex.textContent = " + " + est.ship + " delivery"; pr.appendChild(ex); }
     }
     if (cap) cap.textContent = "on " + STORES[l.store].name + (est ? " (price converted)" : "");
   });
@@ -221,7 +227,7 @@ function renderLinks() {
     warn.hidden = false;
     var est2 = IMPORT_EST[currentStore];
     warn.textContent = est2
-      ? "The hardback isn't sold on Amazon Australia, so it ships from the US. Expect about " + est2.ship + " delivery and about " + est2.gst + " GST on top, roughly " + est2.total + " in total."
+      ? "The hardback isn't sold on Amazon Australia, so it ships from the US. Expect " + est2.ship + " delivery and " + est2.gst + " GST on top, roughly " + est2.total + " in total."
       : "The hardback isn't sold on " + STORES[currentStore].name + ", so it ships from the US. Delivery to your country is extra and can add a lot to the price shown.";
   } else { warn.hidden = true; }
   var sel = document.getElementById("shop-store");
