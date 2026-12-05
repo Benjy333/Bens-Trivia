@@ -258,7 +258,13 @@
     #bsv-venues[open] > summary::after { content:" \25B4"; }
   </style>
 
-  <link rel="stylesheet" href="theme.css?v=71" />
+  <link rel="stylesheet" href="theme.css?v=77" />
+<script>
+/* "New" highlight for the Shop tab: shows until the visitor opens the shop (or after 20 Dec 2026) */
+(function(){var K="bens-trivia-shop-seen",live=Date.now()<new Date("2026-12-20T00:00:00+10:00").getTime(),seen=false;
+try{if(/shop(\.html)?\/?$/.test(location.pathname))localStorage.setItem(K,"1");seen=!!localStorage.getItem(K);}catch(e){}
+if(live&&!seen)document.documentElement.classList.add("shop-new");})();
+</script>
 </head>
 <body>
   <div id="dev-panel">
@@ -336,6 +342,11 @@
         </div>
         <div id="signup-status" style="font-size:0.8rem;margin-top:8px;min-height:18px;"></div>
       </div>
+  <a class="shop-promo" id="shop-promo" href="shop.html">
+    <span class="shop-promo-tag">New</span>
+    <span class="shop-promo-text"><b>The Big Fat Quiz of the Year 2027</b> book is out. Visit the Shop</span>
+    <span class="shop-promo-go" aria-hidden="true">&rarr;</span>
+  </a>
   <section class="card quiz-shell" id="bsv-teaser" style="margin-bottom:18px;padding:0;">
     <details id="bsv-banner">
       <summary class="bsv-sum"><span class="bsv-sum-name">Brisbane's Smartest Venue</span><span class="bsv-sum-week" id="bsv-sum-week">Winner crowned</span></summary>
@@ -390,24 +401,6 @@
       </div>
       <div class="leaderboard-section" id="leaderboard-section" style="display:none;">
 
-        <!-- Brisbane's Smartest Venue -->
-        <div id="bsv-card" style="margin-bottom:26px;padding-bottom:22px;border-bottom:1px solid rgba(150,208,255,0.15);">
-          <div class="leaderboard-title bsv-oneline" style="margin-bottom:6px;"><img src="data:image/png;base64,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" alt="Ben's Trivia" width="32" height="32" style="width:32px;height:32px;border-radius:50%;vertical-align:middle;margin-right:8px;">Venue Leaderboard</div>
-          <div style="text-align:center;font-size:0.82rem;opacity:0.75;margin:0 auto 14px;max-width:420px;line-height:1.45;">Venues ranked by average score, counting from Sunday the 29th of November 2026. Brisbane's Smartest Venue 2026 is in the Hall of Fame on the Leaderboard page.</div>
-          <div id="bsv-locked" style="text-align:center;padding:20px 16px;opacity:0.7;">
-            <div style="font-size:1.5rem;margin-bottom:8px;">🔒</div>
-            <div style="font-size:0.88rem;">Enter your name and submit your score below to unlock the Venue Leaderboard</div>
-          </div>
-          <div id="bsv-unlocked" style="display:none;">
-            <div class="mv-caption">Movement vs last Monday</div>
-            <table class="leaderboard-table lb-table">
-              <thead><tr><th>#</th><th>Venue</th><th>Move</th><th>Avg %</th></tr></thead>
-              <tbody id="bsv-body">
-                <tr><td colspan="4" style="text-align:center;opacity:0.5;padding:16px;">Loading…</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
         <div class="leaderboard-title">🏆 This Week's Leaderboard</div>
         <div class="submit-row" id="submit-row">
           <input class="name-input" id="player-name" placeholder="Your name…" maxlength="20" aria-label="Your name" />
@@ -439,7 +432,7 @@
           <select id="feedback-type" aria-label="Feedback type" style="padding:8px 14px;border-radius:999px;border:1px solid rgba(150,208,255,0.6);background:rgba(0,8,18,0.85);color:#e9f4ff;font-size:0.9rem;">
             <option value="feedback">💭 General Feedback</option>
             <option value="mistake">⚠️ Spot a Mistake</option>
-            <option value="suggestion">💡 Question Suggestion</option>
+            <option value="suggestion" selected>💡 Question Suggestion</option>
           </select>
           <textarea id="feedback-message" rows="3" placeholder="Type your message…" maxlength="500" aria-label="Your feedback message"
             style="padding:10px 14px;border-radius:14px;border:1px solid rgba(150,208,255,0.6);background:rgba(0,8,18,0.85);color:#e9f4ff;font-size:0.9rem;resize:vertical;font-family:inherit;"></textarea>
@@ -737,8 +730,8 @@ function restoreAnswers() {
       document.getElementById("submit-row").style.display = "none";
       document.getElementById("submit-status").textContent = `✓ Already submitted as ${savedName}`;
       document.getElementById("leaderboard-locked").style.display = "none";
-      document.getElementById("bsv-locked").style.display = "none";
-      document.getElementById("bsv-unlocked").style.display = "block";
+      (document.getElementById("bsv-locked")||{style:{}}).style.display = "none";
+      (document.getElementById("bsv-unlocked")||{style:{}}).style.display = "block";
       document.getElementById("leaderboard-unlocked").style.display = "block";
     }
     showHighlight();
@@ -827,7 +820,7 @@ function completeQuizNow() {
 }
 function makeSkipButton(q, i) {
   const skip = document.createElement("button");
-  skip.className = "btn-skip"; skip.id = `skip-${i}`; skip.textContent = "Skip question";
+  skip.className = "btn-skip"; skip.id = `skip-${i}`; skip.textContent = "Give up";
   skip.onclick = () => skipQuestion(i);
   return skip;
 }
@@ -839,20 +832,20 @@ function skipQuestion(i, skipStats) {
   if (q.type === "mcq") {
     const btns = card.querySelectorAll(".option-btn");
     btns.forEach((btn, bi) => { if (bi === q.correctIndex) btn.classList.add("correct"); });
-    setFeedback(i, `Skipped · The answer was: ${q.options[q.correctIndex]}`, "skipped");
+    setFeedback(i, `Gave up · The answer was: ${q.options[q.correctIndex]}`, "skipped");
   } else if (q.type === "text-exact") {
-    setFeedback(i, `Skipped · The answer was: ${q.correctAnswer}`, "skipped");
+    setFeedback(i, `Gave up · The answer was: ${q.correctAnswer}`, "skipped");
   } else if (q.type === "numeric") {
-    setFeedback(i, `Skipped · The answer was: ${q.correctNumber}`, "skipped");
+    setFeedback(i, `Gave up · The answer was: ${q.correctNumber}`, "skipped");
   } else if (q.type === "year") {
-    setFeedback(i, `Skipped · The answer was: ${q.correctYear}`, "skipped");
+    setFeedback(i, `Gave up · The answer was: ${q.correctYear}`, "skipped");
   } else if (q.type === "multi-text") {
     states[i].slotResults = q.answers.map(() => false);
     states[i].matchedAnswerIdx = q.answers.map(() => -1);
     const correctList = q.answers.map(a => a.charAt(0).toUpperCase() + a.slice(1)).join(", ");
     const answersDiv = document.createElement("div"); answersDiv.className = "multi-text-answers"; answersDiv.textContent = `Answers: ${correctList}`;
     card.querySelector(".multi-text-grid").after(answersDiv);
-    setFeedback(i, `Skipped · 0/${q.maxPoints} points`, "skipped");
+    setFeedback(i, `Gave up · 0/${q.maxPoints} points`, "skipped");
   }
   if (q.funfact) { const ff = document.createElement("div"); ff.className = "question-funfact"; ff.textContent = q.funfact; card.appendChild(ff); }
   lockCard(i, false, skipStats);
@@ -1772,8 +1765,8 @@ document.getElementById("btn-submit-score").addEventListener("click", async () =
       document.getElementById("submit-status").textContent = `✓ Score submitted! Good luck, ${name}!`;
       document.getElementById("submit-row").style.display = "none";
       document.getElementById("leaderboard-locked").style.display = "none";
-      document.getElementById("bsv-locked").style.display = "none";
-      document.getElementById("bsv-unlocked").style.display = "block";
+      (document.getElementById("bsv-locked")||{style:{}}).style.display = "none";
+      (document.getElementById("bsv-unlocked")||{style:{}}).style.display = "block";
       document.getElementById("leaderboard-unlocked").style.display = "block";
       loadLeaderboard();
       loadVenueCard(); // refresh venue averages with the new score
