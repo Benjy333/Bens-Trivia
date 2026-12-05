@@ -172,12 +172,18 @@
     }
     #stats-signup-status { font-size: 0.8rem; margin-top: 8px; min-height: 18px; }
   </style>
-  <link rel="stylesheet" href="theme.css?v=75" />
+  <link rel="stylesheet" href="theme.css?v=77" />
   <style>
     /* two views on one page: Quiz Stats (default) and Leaderboard (#leaderboard) */
     body.view-lb [data-view="stats"]{display:none!important}
     body:not(.view-lb) [data-view="lb"]{display:none!important}
   </style>
+<script>
+/* "New" highlight for the Shop tab: shows until the visitor opens the shop (or after 20 Dec 2026) */
+(function(){var K="bens-trivia-shop-seen",live=Date.now()<new Date("2026-12-20T00:00:00+10:00").getTime(),seen=false;
+try{if(/shop(\.html)?\/?$/.test(location.pathname))localStorage.setItem(K,"1");seen=!!localStorage.getItem(K);}catch(e){}
+if(live&&!seen)document.documentElement.classList.add("shop-new");})();
+</script>
 </head>
 <body>
   <header class="global-header">
