@@ -775,20 +775,12 @@ select.quiz-picker,select.venue-picker{flex:0 1 auto!important;width:auto!import
 
 /* ===== CHRISTMAS START: delete everything from here to CHRISTMAS END to switch the decorations off ===== */
 /* ---------- fairy lights along the very top of the page ---------- */
-html::before{content:"";position:fixed;left:0;right:0;top:0;height:14px;z-index:110;pointer-events:none;
-  background-image:
-    radial-gradient(circle at 12px 9px,#E5253E 0 4px,transparent 4.6px),
-    radial-gradient(circle at 36px 9px,#F2C14E 0 4px,transparent 4.6px),
-    radial-gradient(circle at 60px 9px,#2FA05A 0 4px,transparent 4.6px),
-    radial-gradient(circle at 84px 9px,#4F9DDE 0 4px,transparent 4.6px),
-    radial-gradient(circle at 108px 9px,#FFFFFF 0 4px,transparent 4.6px),
-    linear-gradient(#1D3B2A,#1D3B2A);
-  background-size:120px 14px,120px 14px,120px 14px,120px 14px,120px 14px,100% 2px;
-  background-position:0 0,0 0,0 0,0 0,0 0,0 3px;
-  background-repeat:repeat-x;
+html::before{content:"";position:fixed;left:0;right:0;top:0;height:30px;z-index:130;pointer-events:none;
+  background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='30' viewBox='0 0 96 30'><path d='M0 3 Q24 14 48 3 Q72 14 96 3' fill='none' stroke='%2314301F' stroke-width='1.6'/><rect x='10.4' y='7.1' width='3.2' height='4' fill='%2314301F'/><circle cx='12' cy='16.1' r='8' fill='%23E5253E' fill-opacity='.28'/><ellipse cx='12' cy='16.1' rx='4.2' ry='5.4' fill='%23E5253E'/><ellipse cx='10.7' cy='14.3' rx='1.1' ry='1.7' fill='white' fill-opacity='.7'/><rect x='22.4' y='8.5' width='3.2' height='4' fill='%2314301F'/><circle cx='24' cy='17.5' r='8' fill='%23F2C14E' fill-opacity='.28'/><ellipse cx='24' cy='17.5' rx='4.2' ry='5.4' fill='%23F2C14E'/><ellipse cx='22.7' cy='15.7' rx='1.1' ry='1.7' fill='white' fill-opacity='.7'/><rect x='34.4' y='7.1' width='3.2' height='4' fill='%2314301F'/><circle cx='36' cy='16.1' r='8' fill='%232FA05A' fill-opacity='.28'/><ellipse cx='36' cy='16.1' rx='4.2' ry='5.4' fill='%232FA05A'/><ellipse cx='34.7' cy='14.3' rx='1.1' ry='1.7' fill='white' fill-opacity='.7'/><rect x='58.4' y='7.1' width='3.2' height='4' fill='%2314301F'/><circle cx='60' cy='16.1' r='8' fill='%234F9DDE' fill-opacity='.28'/><ellipse cx='60' cy='16.1' rx='4.2' ry='5.4' fill='%234F9DDE'/><ellipse cx='58.7' cy='14.3' rx='1.1' ry='1.7' fill='white' fill-opacity='.7'/><rect x='70.4' y='8.5' width='3.2' height='4' fill='%2314301F'/><circle cx='72' cy='17.5' r='8' fill='%23E5253E' fill-opacity='.28'/><ellipse cx='72' cy='17.5' rx='4.2' ry='5.4' fill='%23E5253E'/><ellipse cx='70.7' cy='15.7' rx='1.1' ry='1.7' fill='white' fill-opacity='.7'/><rect x='82.4' y='7.1' width='3.2' height='4' fill='%2314301F'/><circle cx='84' cy='16.1' r='8' fill='%23F2C14E' fill-opacity='.28'/><ellipse cx='84' cy='16.1' rx='4.2' ry='5.4' fill='%23F2C14E'/><ellipse cx='82.7' cy='14.3' rx='1.1' ry='1.7' fill='white' fill-opacity='.7'/></svg>") repeat-x 0 0/96px 30px;
   animation:xmasTwinkle 2.4s ease-in-out infinite alternate;}
-@keyframes xmasTwinkle{from{filter:brightness(.9);}to{filter:brightness(1.3);}}
-body{margin-top:14px!important;}
+@keyframes xmasTwinkle{from{filter:brightness(.88);}to{filter:brightness(1.3);}}
+body{margin-top:26px!important;}
+@media (max-width:899px){html::before{z-index:110;}}   /* on phones the lights tuck under the sticky menu */
 
 /* ---------- falling snow + snowflakes (sits under the sticky menu, ignores taps) ---------- */
 html::after{content:"";position:fixed;left:0;top:-400px;width:100%;height:calc(100% + 400px);z-index:100;pointer-events:none;
@@ -797,8 +789,29 @@ html::after{content:"";position:fixed;left:0;top:-400px;width:100%;height:calc(1
   background-position:0 0,70px 40px;
   opacity:.8;will-change:transform;animation:xmasSnow 22s linear infinite;}
 @keyframes xmasSnow{from{transform:translate3d(0,0,0);}to{transform:translate3d(0,400px,0);}}
+/* ---------- Santa's sleigh flies across every so often ---------- */
+body::before{content:"";position:fixed;left:0;top:124px;width:210px;height:83px;z-index:100;pointer-events:none;
+  background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='280' height='110' viewBox='0 0 280 110'><path d='M66 50 Q120 46 186 56' fill='none' stroke='%235A3B1C' stroke-width='1.6'/><path d='M8 94 Q2 84 14 82 L118 82 Q136 82 130 68' fill='none' stroke='%23E3B23C' stroke-width='4' stroke-linecap='round'/><path d='M30 82 L32 74 M100 82 L102 74' stroke='%23E3B23C' stroke-width='3'/><ellipse cx='104' cy='38' rx='16' ry='15' fill='%239B6B3A' stroke='%236B4423' stroke-width='1.5'/><path d='M96 26 Q104 20 112 26' fill='none' stroke='%236B4423' stroke-width='2'/><rect x='96' y='20' width='6' height='6' fill='%23E5253E'/><rect x='108' y='22' width='6' height='6' fill='%234F9DDE'/><path d='M12 80 Q10 66 26 46 Q30 42 38 42 L112 42 Q126 42 130 56 L132 70 Q130 80 118 80 Z' fill='%23C8102E' stroke='%237A0B1C' stroke-width='1.8' stroke-linejoin='round'/><path d='M22 66 L126 66' stroke='%23E3B23C' stroke-width='3'/><ellipse cx='62' cy='44' rx='15' ry='14' fill='%23C8102E' stroke='%237A0B1C' stroke-width='1.4'/><rect x='47' y='46' width='30' height='4' fill='%23fff'/><circle cx='62' cy='24' r='9.5' fill='%23F4C7A1'/><path d='M52 27 Q62 44 72 27 Q62 33 52 27 Z' fill='%23fff'/><circle cx='58.5' cy='22.5' r='1.2' fill='%23222'/><circle cx='66' cy='22.5' r='1.2' fill='%23222'/><circle cx='62.3' cy='26' r='1.8' fill='%23E8957C'/><path d='M51 20 Q54 2 74 8 Q66 8 71 20 Z' fill='%23C8102E' stroke='%237A0B1C' stroke-width='1.2'/><rect x='50' y='17' width='22' height='5' rx='2.5' fill='%23fff'/><circle cx='76' cy='9' r='4.2' fill='%23fff'/><path d='M72 44 Q84 48 92 52' stroke='%23C8102E' stroke-width='6' stroke-linecap='round' fill='none'/><path d='M196 70 L186 96 M206 74 L212 98 M226 74 L238 92 M236 68 L254 84' stroke='%236B4423' stroke-width='4.5' stroke-linecap='round'/><ellipse cx='214' cy='62' rx='28' ry='14' fill='%239B6B3A' stroke='%236B4423' stroke-width='1.4'/><path d='M238 54 L252 38' stroke='%239B6B3A' stroke-width='10' stroke-linecap='round'/><ellipse cx='258' cy='36' rx='11' ry='7.5' fill='%239B6B3A' stroke='%236B4423' stroke-width='1.2' transform='rotate%28-12 258 36%29'/><circle cx='267' cy='37' r='4' fill='%23E5253E'/><circle cx='256' cy='33' r='1.3' fill='%23222'/><path d='M252 29 L246 10 M248 20 L240 16 M258 29 L264 12 M261 20 L269 17' stroke='%235A3B1C' stroke-width='2.4' stroke-linecap='round' fill='none'/><path d='M186 58 Q180 54 182 48' stroke='%239B6B3A' stroke-width='4' stroke-linecap='round' fill='none'/></svg>") no-repeat center/contain;
+  transform:translate3d(-260px,0,0);will-change:transform;animation:xmasSanta 38s linear infinite;}
+@keyframes xmasSanta{
+  0%{transform:translate3d(-260px,10px,0);}
+  9%{transform:translate3d(25vw,-8px,0);}
+  18%{transform:translate3d(55vw,12px,0);}
+  27%{transform:translate3d(85vw,-6px,0);}
+  34%,100%{transform:translate3d(calc(100vw + 60px),8px,0);}
+}
+@media (max-width:899px){body::before{top:88px;width:150px;height:59px;}}
+
+/* ---------- Christmas tree with a star, bottom corner ---------- */
+body::after{content:"";position:fixed;left:12px;bottom:70px;width:78px;height:109px;z-index:90;pointer-events:none;
+  background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='140' viewBox='0 0 100 140'><circle cx='50' cy='13' r='15' fill='%23FFE27A' fill-opacity='.35'/><rect x='43' y='116' width='14' height='20' rx='2' fill='%236B4423'/><polygon points='50,22 78,62 22,62' fill='%231F7A44' stroke='%2314502D' stroke-width='1.5' stroke-linejoin='round'/><polygon points='50,44 86,92 14,92' fill='%231F7A44' stroke='%2314502D' stroke-width='1.5' stroke-linejoin='round'/><polygon points='50,70 94,120 6,120' fill='%231F7A44' stroke='%2314502D' stroke-width='1.5' stroke-linejoin='round'/><path d='M32 52 Q50 62 68 52 M24 78 Q50 92 76 78 M16 106 Q50 122 84 106' fill='none' stroke='%23F2C14E' stroke-width='2' stroke-dasharray='1 5' stroke-linecap='round'/><circle cx='40' cy='46' r='4' fill='%23E5253E'/><circle cx='38.8' cy='44.8' r='1.1' fill='white' fill-opacity='.7'/><circle cx='60' cy='56' r='4' fill='%234F9DDE'/><circle cx='58.8' cy='54.8' r='1.1' fill='white' fill-opacity='.7'/><circle cx='34' cy='78' r='4' fill='%23F2C14E'/><circle cx='32.8' cy='76.8' r='1.1' fill='white' fill-opacity='.7'/><circle cx='66' cy='82' r='4' fill='%23E5253E'/><circle cx='64.8' cy='80.8' r='1.1' fill='white' fill-opacity='.7'/><circle cx='50' cy='70' r='4' fill='%234F9DDE'/><circle cx='48.8' cy='68.8' r='1.1' fill='white' fill-opacity='.7'/><circle cx='26' cy='108' r='4' fill='%23E5253E'/><circle cx='24.8' cy='106.8' r='1.1' fill='white' fill-opacity='.7'/><circle cx='74' cy='106' r='4' fill='%23F2C14E'/><circle cx='72.8' cy='104.8' r='1.1' fill='white' fill-opacity='.7'/><circle cx='50' cy='100' r='4' fill='%23E5253E'/><circle cx='48.8' cy='98.8' r='1.1' fill='white' fill-opacity='.7'/><circle cx='40' cy='116' r='4' fill='%234F9DDE'/><circle cx='38.8' cy='114.8' r='1.1' fill='white' fill-opacity='.7'/><circle cx='62' cy='114' r='4' fill='%23F2C14E'/><circle cx='60.8' cy='112.8' r='1.1' fill='white' fill-opacity='.7'/><polygon points='50.0,1.0 52.9,9.0 61.4,9.3 54.8,14.5 57.1,22.7 50.0,18.0 42.9,22.7 45.2,14.5 38.6,9.3 47.1,9.0' fill='%23FFD43B' stroke='%23C99A00' stroke-width='1.2' stroke-linejoin='round'/></svg>") no-repeat center/contain;
+  animation:xmasStar 2.8s ease-in-out infinite alternate;}
+@keyframes xmasStar{from{filter:brightness(.96) drop-shadow(0 0 2px rgba(255,212,59,.3));}to{filter:brightness(1.12) drop-shadow(0 0 9px rgba(255,212,59,.85));}}
+@media (max-width:899px){body::after{left:6px;bottom:62px;width:52px;height:73px;}}
+
 @media (prefers-reduced-motion:reduce){
-  html::before{animation:none;}
+  html::before,body::after{animation:none;}
   html::after{animation:none;opacity:.5;}
+  body::before{display:none;}
 }
 /* ===== CHRISTMAS END ===== */
