@@ -1,0 +1,73 @@
+/* ==========================================================================
+   Ben's Trivia: CHRISTMAS overlay (one week only)
+   Loaded AFTER theme.css. It re-colours the Cosmos Marble theme (sage green page,
+   cream cards, Christmas red buttons) and adds fairy lights, snow and a footer greeting.
+
+   TURN ON : add this line in index.html (and any other page) right under the theme.css link:
+             <link rel="stylesheet" href="theme-christmas.css?v=1" />
+   TURN OFF: delete that one line. theme.css itself is never touched.
+   ========================================================================== */
+:root{
+  --t-bg:#8CBF9C;          /* page: soft holly green */
+  --t-card:#FFF6E6;        /* cards: warm cream */
+  --t-field:#FFFFFF;       /* inputs */
+  --t-solid:#F6ECD6;       /* pop-ups, menus, sticky bar */
+  --t-banner:#B3122B;      /* filled highlights: Christmas red */
+  --t-btn:#A50F28;         /* buttons + big headings */
+  --t-ink:#0F3B22;         /* main text: deep pine */
+  --t-link:#8E0F22;        /* tabs, labels, tags */
+  --t-line:#1F5C3A;        /* card + question borders */
+  --t-line-soft:rgba(15,59,34,.38);
+  --neon:#B3122B; --neon-soft:#8E0F22; --text:#0F3B22;
+  --bg1:#8CBF9C; --bg2:#F6ECD6; --good:#0A4F28; --bad:#A50F28;
+  --xmas-gold:#E3B23C;
+}
+::selection{background:rgba(179,18,43,.25);}
+
+/* ---------- fairy lights along the very top of the page ---------- */
+html::before{content:"";position:fixed;left:0;right:0;top:0;height:14px;z-index:110;pointer-events:none;
+  background-image:
+    radial-gradient(circle at 12px 9px,#E5253E 0 4px,transparent 4.6px),
+    radial-gradient(circle at 36px 9px,#F2C14E 0 4px,transparent 4.6px),
+    radial-gradient(circle at 60px 9px,#2FA05A 0 4px,transparent 4.6px),
+    radial-gradient(circle at 84px 9px,#4F9DDE 0 4px,transparent 4.6px),
+    radial-gradient(circle at 108px 9px,#FFFFFF 0 4px,transparent 4.6px),
+    linear-gradient(#1D3B2A,#1D3B2A);
+  background-size:120px 14px,120px 14px,120px 14px,120px 14px,120px 14px,100% 2px;
+  background-position:0 0,0 0,0 0,0 0,0 0,0 3px;
+  background-repeat:repeat-x;
+  animation:xmasTwinkle 2.4s ease-in-out infinite alternate;}
+@keyframes xmasTwinkle{from{filter:brightness(.9);}to{filter:brightness(1.3);}}
+body{margin-top:14px!important;}
+
+/* ---------- gentle snow (sits under the sticky menu, ignores taps) ---------- */
+html::after{content:"";position:fixed;left:0;top:-400px;width:100%;height:calc(100% + 400px);z-index:100;pointer-events:none;
+  background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'><circle cx='95' cy='218' r='2.9' fill='white' fill-opacity='0.83'/><circle cx='250' cy='26' r='2.2' fill='white' fill-opacity='0.90'/><circle cx='104' cy='94' r='4.2' fill='white' fill-opacity='0.79'/><circle cx='335' cy='191' r='3.5' fill='white' fill-opacity='0.70'/><circle cx='254' cy='347' r='3.2' fill='white' fill-opacity='0.87'/><circle cx='269' cy='26' r='3.7' fill='white' fill-opacity='0.83'/><circle cx='121' cy='12' r='3.9' fill='white' fill-opacity='0.79'/><circle cx='288' cy='352' r='3.6' fill='white' fill-opacity='0.93'/><circle cx='158' cy='320' r='3.1' fill='white' fill-opacity='0.93'/><circle cx='352' cy='39' r='2.5' fill='white' fill-opacity='0.72'/><circle cx='386' cy='174' r='3.5' fill='white' fill-opacity='0.74'/><circle cx='203' cy='154' r='2.9' fill='white' fill-opacity='0.83'/><circle cx='234' cy='362' r='3.6' fill='white' fill-opacity='0.93'/><circle cx='343' cy='396' r='3.5' fill='white' fill-opacity='0.70'/><circle cx='344' cy='386' r='4.0' fill='white' fill-opacity='0.82'/><circle cx='286' cy='84' r='3.9' fill='white' fill-opacity='0.82'/></svg>"),url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'><circle cx='45' cy='192' r='1.4' fill='white' fill-opacity='0.86'/><circle cx='17' cy='49' r='2.4' fill='white' fill-opacity='0.71'/><circle cx='128' cy='92' r='1.8' fill='white' fill-opacity='0.80'/><circle cx='38' cy='166' r='1.4' fill='white' fill-opacity='0.72'/><circle cx='4' cy='53' r='1.7' fill='white' fill-opacity='0.92'/><circle cx='76' cy='23' r='1.6' fill='white' fill-opacity='0.95'/><circle cx='13' cy='124' r='1.7' fill='white' fill-opacity='0.85'/><circle cx='68' cy='138' r='1.8' fill='white' fill-opacity='0.84'/><circle cx='180' cy='116' r='1.5' fill='white' fill-opacity='0.67'/></svg>");
+  background-size:400px 400px,200px 200px;
+  background-position:0 0,70px 40px;
+  opacity:.75;will-change:transform;animation:xmasSnow 22s linear infinite;}
+@keyframes xmasSnow{from{transform:translate3d(0,0,0);}to{transform:translate3d(0,400px,0);}}
+@media (prefers-reduced-motion:reduce){
+  html::before{animation:none;}
+  html::after{animation:none;opacity:.5;}
+}
+
+/* ---------- colours that theme.css hard-codes ---------- */
+.sticky-score:not(#x){background:rgba(246,236,214,.97)!important;}
+.question-funfact:not(#x){background:rgba(31,92,58,.08)!important;border-color:rgba(31,92,58,.35)!important;}
+.option-btn.selected:not(#x){background:rgba(179,18,43,.12)!important;border-color:var(--t-btn)!important;}
+.option-btn:hover:not(:disabled):not(#x){background:rgba(31,92,58,.10)!important;}
+.share-primary:hover:not(#x){background:#7E0B1D!important;}
+.share-alt:hover:not(#x),.share-second:hover:not(#x){background:rgba(31,92,58,.12)!important;}
+.global-header.is-stuck{box-shadow:0 6px 12px -8px rgba(15,59,34,.45)!important;}
+.global-header + .header-row-bottom{position:relative;}
+
+/* ---------- little festive touches ---------- */
+/* every question tile gets a red or green top edge, like wrapping paper */
+.question-card:not(#x):not(#y){border-top:4px solid #B3122B!important;}
+.question-card:nth-child(even):not(#x):not(#y){border-top-color:#1F7A44!important;}
+/* top three on the leaderboard keep gold / silver / bronze; header strip goes green */
+.lb-table thead th:not(#x):not(#y){border-bottom-color:#1F5C3A!important;}
+/* greeting above the footer text on every page */
+.global-footer::before{content:"Merry Christmas from Ben\2019s Trivia";display:block;margin-bottom:6px;
+  font-family:var(--t-display)!important;font-size:1.15rem;letter-spacing:.06em;text-transform:uppercase;color:var(--t-btn);}
